@@ -5,7 +5,22 @@
 
 <img width="400" alt="Screenshot 2024-11-23 at 16 32 39" src="https://github.com/user-attachments/assets/390037a9-2c31-4e22-9584-97c2fb957d0b">
 
-単純なものではルールベースに処理を行うようなものから、複雑なものではニューラルネットを使って処理を行うようなものまで、さまざまなやり方が考えられます。
+これをコードで表すと、後に作成する`YourNameBattleBrain.cs`内の以下のような関数になります。
+
+```C#
+public class YourBattleBrain : BattleBrain {
+    ...
+    public override double[] GetAction(List<double> observation) {
+        // `observation`に基づき`action`を決定する関数を書く.
+        // 入力・出力の仕様の詳細はWikiに掲載.
+        return some_action_based_on_observation;
+    }
+    ...
+}
+```
+
+この関数の実装として、単純なものではルールベースに処理を行うようなものから、複雑なものではニューラルネットを使って処理を行うようなものまで、さまざまな方法が考えられます。
+
 サンプルコードとしてQ学習を用いたものとニューロ進化を用いたものがあるので参考にしてみてください。このQ学習やニューロ進化のコードをいじるという形でもいいですし、全く新しいものを作っても構いません。後述するルールを守る範囲内でいろいろ試してみてください。
 
 # 最終回の対戦会の基本ルール
